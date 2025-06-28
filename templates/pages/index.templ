@@ -1,0 +1,70 @@
+package pages
+
+// MetaTags defines meta tags.
+
+templ MetaTags(keywords, description string) {
+	<meta name="keywords" content={ keywords }/>
+	<meta name="description" content={ description }/>
+}
+
+// styledTextStyles defines CSS styles for component.
+
+css styledTextStyles() {
+	color: #02BF87;
+}
+
+// BodyContent defines HTML content.
+
+templ BodyContent(h1, text string, profiles []FinancialProfile) {
+	<div id="app" x-data="formApp({ profiles: { profiles } })">
+		<h1>Financial Document Generator</h1>
+		<form @submit.prevent="submitForm">
+			<!-- Profile Selection -->
+			<div>
+				<label for="profile-select">Load Profile:</label>
+				<select id="profile-select" x-model="selectedProfileId" @change="loadProfile">
+					<option value="">-- New Profile --</option>
+					for _, profile := range profiles {
+						<option value={ fmt.Sprint(profile.ID) }>{ profile.ProfileName }</option>
+					}
+				</select>
+			</div>
+
+			<!-- Profile Name -->
+			<div>
+				<label for="profile_name">Save Profile As:</label>
+				<input type="text" id="profile_name" x-model="formData.profile_name" required />
+			</div>
+
+			<!-- Personal Information -->
+			<fieldset>
+				<legend>Personal Information</legend>
+				<div>
+					<label for="full_name">Full Name:</label>
+					<input type="text" id="full_name" x-model="formData.full_name" required />
+				</div>
+				<div>
+					<label for="residential_address">Residential Address:</label>
+					<input type="text" id="residential_address" x-model="formData.residential_address" required />
+				</div>
+				<div>
+					<label for="phone_number">Phone Number:</label>
+					<input type="text" id="phone_number" x-model="formData.phone_number" />
+				</div>
+			</fieldset>
+
+			<!-- Add other form fields here, binding them to formData -->
+
+			<button type="submit">Generate Document</button>
+		</form>
+	</div>
+}
+
+// BodyScripts defines JavaScript code.
+
+script BodyScripts() {
+	console.log(
+		"You're using Templ package to generate HTML content!",
+		"Edit this JavaScript code in the `./templates/pages/index.templ` file.",
+	);
+}

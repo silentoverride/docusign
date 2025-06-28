@@ -1,0 +1,33 @@
+package pages
+
+import "github.com/silentoverride/docusign/models"
+
+templ Profiles(profiles []FinancialProfile) {
+	<div x-data="profilesApp()">
+		<h1>My Profiles</h1>
+
+		<button @click="window.location.href='/profiles/new'">Create New Profile</button>
+
+		<table>
+			<thead>
+				<tr>
+					<th>Profile Name</th>
+					<th>Last Updated</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				for _, profile := range profiles {
+					<tr :key="profile.ID">
+						<td>{ profile.ProfileName }</td>
+						<td>{ profile.UpdatedAt.Format("2 Jan 2006") }</td>
+						<td>
+							<button @click="window.location.href='/profiles/' + profile.ID">View/Edit</button>
+							<button @click="deleteProfile(profile.ID)">Delete</button>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}

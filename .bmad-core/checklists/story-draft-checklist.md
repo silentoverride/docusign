@@ -1,4 +1,4 @@
-# Story Draft Checklist
+                                    # Story Draft Checklist
 
 The Scrum Master should use this checklist to validate that each story contains sufficient context for a developer agent to implement it successfully, while assuming the dev agent has reasonable capabilities to figure things out.
 
@@ -16,7 +16,7 @@ IMPORTANT: This checklist validates individual stories BEFORE implementation beg
 VALIDATION PRINCIPLES:
 
 1. Clarity - A developer should understand WHAT to build
-2. Context - WHY this is being built and how it fits
+2. Context - WHY this is being built and how it fits  
 3. Guidance - Key technical decisions and patterns to follow
 4. Testability - How to verify the implementation works
 5. Self-Contained - Most info needed is in the story itself

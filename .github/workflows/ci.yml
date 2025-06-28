@@ -1,0 +1,74 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  go-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Run Go Unit Tests
+        run: go test -v ./...
+
+  go-integration-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Start test database
+        run: docker-compose -f docker-compose.test.yml up -d
+
+      - name: Run Go Integration Tests
+        env:
+          INTEGRATION: 1
+          DB_HOST: localhost
+          DB_PORT_TEST: 5433
+          DB_USER_TEST: testuser
+          DB_PASSWORD_TEST: testpassword
+          DB_NAME_TEST: testdb
+        run: |
+          sleep 5 # Wait for the database to be ready
+          go test -v ./...
+
+      - name: Stop test database
+        if: always()
+        run: docker-compose -f docker-compose.test.yml down
+
+  e2e-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Run E2E tests
+        run: npm run test:e2e
