@@ -17,7 +17,7 @@ services:
     working_dir: /build
     environment:
       DATABASE_URL: "postgres://${DB_TEST_USER}:${DB_TEST_PASSWORD}@postgres_test:5432/${DB_TEST_NAME}?sslmode=disable"
-      JWT_SECRET_KEY: "${JEW_TEST_SECRET}"
+      JWT_SECRET_KEY: "${JWT_TEST_SECRET}"
     command: go test -v github.com/silentoverride/docusign/...
     networks:
       - docusign_test_network

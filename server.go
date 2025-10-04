@@ -74,6 +74,7 @@ func runServer(db DB) *http.Server {
 	// Handle index page view.
 	router.GET("/", IndexViewHandler)
 	router.GET("/profiles", ProfilesViewHandler)
+	router.GET("/templates", TemplatesViewHandler)
 
 	// Handle API endpoints.
 	router.GET("/api/hello-world", ShowContentAPIHandler)
@@ -99,6 +100,10 @@ func runServer(db DB) *http.Server {
 	authAPI.Use(authMiddleware())
 	{
 		authAPI.GET("/profile", ProfileHandler)
+		authAPI.POST("/documents", UploadDocumentHandler)
+		authAPI.POST("/templates", CreateDocumentTemplateHandler)
+		authAPI.GET("/templates", GetTemplatesHandler)
+		authAPI.DELETE("/templates/:id", DeleteTemplateHandler)
 	}
 
 	// Handle authentication endpoints.

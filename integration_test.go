@@ -71,6 +71,60 @@ func (suite *IntegrationTestSuite) SetupSuite() {
 	if err != nil {
 		log.Fatalf("Failed to create users table: %v", err)
 	}
+
+	_, err = suite.db.Exec(ctx, `
+		CREATE TABLE IF NOT EXISTS financial_profiles (
+			id SERIAL PRIMARY KEY,
+			user_id INTEGER NOT NULL REFERENCES users(id),
+			profile_name TEXT NOT NULL,
+			full_name TEXT,
+			residential_address TEXT,
+			phone_number TEXT,
+			employment_status TEXT,
+			annual_gross_income NUMERIC,
+			payroll_frequency TEXT,
+			employer_name TEXT,
+			employer_address TEXT,
+			employer_abn TEXT,
+			employer_acn TEXT,
+			employer_phone_number TEXT,
+			employer_email_address TEXT,
+			initial_account_balance NUMERIC,
+			account_bsb TEXT,
+			account_number TEXT,
+			account_name TEXT,
+			savings_frequency TEXT,
+			statement_issue_date DATE,
+			statement_period_length TEXT,
+			statement_start_date DATE,
+			statement_end_date DATE,
+			preferred_supermarket_chain TEXT,
+			preferred_petrol_station_chain TEXT,
+			preferred_telco_provider TEXT,
+			preferred_insurance_provider TEXT,
+			include_quarterly_utilities BOOLEAN,
+			created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+			updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+		);
+	`)
+	if err != nil {
+		log.Fatalf("Failed to create financial_profiles table: %v", err)
+	}
+
+	_, err = suite.db.Exec(ctx, `
+		CREATE TABLE IF NOT EXISTS document_templates (
+			id SERIAL PRIMARY KEY,
+			user_id INTEGER NOT NULL REFERENCES users(id),
+			name TEXT NOT NULL,
+			html TEXT NOT NULL,
+			fidelity NUMERIC NOT NULL,
+			created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+			updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+		);
+	`)
+	if err != nil {
+		log.Fatalf("Failed to create document_templates table: %v", err)
+	}
 }
 
 func (suite *IntegrationTestSuite) TearDownSuite() {

@@ -60,6 +60,56 @@ type RegisterUserInput struct {
 	Password string `json:"password" binding:"required"`
 }
 
+// PDFText represents a text element from a PDF.
+type PDFText struct {
+	Text     string  `json:"text"`
+	X        float64 `json:"x"`
+	Y        float64 `json:"y"`
+	Font     string  `json:"font"`
+	FontSize float64 `json:"font_size"`
+	Color    string  `json:"color"`
+}
+
+// PDFImage represents an image element from a PDF.
+type PDFImage struct {
+	Data []byte  `json:"-"` // Image data
+	X    float64 `json:"x"`
+	Y    float64 `json:"y"`
+	W    float64 `json:"w"`
+	H    float64 `json:"h"`
+}
+
+// PDFPage represents a single page of a PDF.
+type PDFPage struct {
+	Texts  []PDFText  `json:"texts"`
+	Images []PDFImage `json:"images"`
+	Width  float64    `json:"width"`
+	Height float64    `json:"height"`
+}
+
+// PDFDocument represents the entire PDF document.
+type PDFDocument struct {
+	Pages []PDFPage `json:"pages"`
+}
+
+// DocumentTemplate represents a document template in the database.
+type DocumentTemplate struct {
+	ID         int       `json:"id"`
+	UserID     int       `json:"user_id"`
+	Name       string    `json:"name"`
+	HTML       string    `json:"html"`
+	Fidelity   float64   `json:"fidelity"`
+	CreatedAt  time.Time `json:"created_at"`
+	UpdatedAt  time.Time `json:"updated_at"`
+}
+
+// CreateDocumentTemplateInput defines the structure for creating a document template.
+type CreateDocumentTemplateInput struct {
+	Name string  `json:"name" binding:"required"`
+	HTML string  `json:"html" binding:"required"`
+	Fidelity float64 `json:"fidelity" binding:"required"`
+}
+
 // LoginUserInput defines the structure for user login requests.
 type LoginUserInput struct {
 	Email    string `json:"email" binding:"required,email"`

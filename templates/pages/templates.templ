@@ -1,0 +1,44 @@
+package pages
+
+import (
+	"fmt"
+	"time"
+)
+
+// DocumentTemplate defines the structure for a document template for the view.
+type DocumentTemplate struct {
+	ID        int
+	Name      string
+	Fidelity  float64
+	UpdatedAt time.Time
+}
+
+templ Templates(templates []DocumentTemplate) {
+	<div x-data="templatesApp()">
+		<h1>My Templates</h1>
+
+		<table>
+			<thead>
+				<tr>
+					<th>Template Name</th>
+					<th>Fidelity</th>
+					<th>Last Updated</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				for _, template := range templates {
+					<tr :key="template.ID">
+						<td>{ template.Name }</td>
+						<td>{ fmt.Sprintf("%.2f%%", template.Fidelity * 100) }</td>
+						<td>{ template.UpdatedAt.Format("2 Jan 2006") }</td>
+						<td>
+							<button>View/Use</button>
+							<button @click="deleteTemplate(template.ID)">Delete</button>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}
